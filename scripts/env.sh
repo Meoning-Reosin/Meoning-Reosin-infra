@@ -1,0 +1,5 @@
+export RG=rg-meoningreosin-dev
+export PG=psql-meoningreosin-dev
+export ACR=acrmeoningreosin
+export APP=ca-meoningreosin-api
+export IMAGE=acrmeoningreosin.azurecr.io/storywalk-api
