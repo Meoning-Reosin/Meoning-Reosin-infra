@@ -116,7 +116,6 @@
 | `vision-key` | `AZURE_VISION_KEY` | Vision 키 | ⬜ |
 | `openai-key` | `AZURE_OPENAI_KEY` | OpenAI 키 | ⬜ |
 | `jwt-secret` | `JWT_SECRET` | 로그인 토큰 서명 키 | ⬜ |
-| `naver-client-id` / `naver-client-secret` | `NAVER_CLIENT_ID` / `NAVER_CLIENT_SECRET` | 네이버 로그인 | ⬜ |
 | `google-client-id` / `google-client-secret` | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | 구글 로그인 | ⬜ |
 | `tmap-key` | `TMAP_KEY` | TMAP API 키 (사용 시) | ⬜ |
 | `seoul-api-key` | `SEOUL_API_KEY` | 서울 열린데이터 키 (사용 시) | ⬜ |
