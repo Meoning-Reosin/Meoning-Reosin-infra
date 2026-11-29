@@ -34,8 +34,8 @@
 | 구독 | (구독 이름) |
 | 리소스 그룹 | `rg-meoningreosin-dev` |
 | 기본 지역 | **West US 2** (Vision만 Korea Central) |
-| 이름 규칙 | `종류약어-meoningreosin` (예: `log-meoningreosin`, `id-meoingreosin-api`) |
-| 공통 태그 | `project=meoingreosin`, `env=dev`, `owner=infra` |
+| 이름 규칙 | `종류약어-meoningreosin` (예: `log-meoningreosin`, `id-meoningreosin-api`) |
+| 공통 태그 | `project=meoningreosin`, `env=dev`, `owner=infra` |
 
 ### 현재 상태
 
@@ -51,12 +51,6 @@
 | 상태 프로브 | 없음 | `/health` (포트 8000) |
 | 시크릿 | 없음 | `database-url` 등 추가 |
 
-| 구분 | 주소 |
-|---|---|
-| 백엔드 (ACA) | `https://ca-meoningreosin-api.<자동 생성 문자](https://ca-meoningreosin-api.bluestone-a0ea8c88.westus2.azurecontainerapps.io)>.westus2.azurecontainerapps.io` |
-| 상태 확인 | 위 주소 + `/health` (백엔드 배포 후) |
-| 프론트 (Vercel) | 예정 |
-| ACR 로그인 서버 | `acrmeonigreosin.azurecr.io` |
 ---
 
 ## Azure 리소스 목록
@@ -64,15 +58,16 @@
 | # | 리소스 이름 | 종류 | 지역 | 사양 | 용도 | 생성일 | 상태 |
 |---|---|---|---|---|---|---|---|
 | 0 | `rg-meoningreosin-dev` | 리소스 그룹 | West US 2 | - | 전체 리소스 묶음 | 11/25 | ✅ |
-| 1 | `cv-5-project` | Azure AI Vision | Korea Central | S1 | 사진 → 벡터 | 11/27 | ✅ |
+| 1 | `cv-5-project` | Azure AI Vision | Korea Central | S1 | 사진 → 벡터 | 11/26 | ✅ |
 | 2 | `log-meoningreosin` | Log Analytics 작업 영역 | West US 2 | 보존 30일, 일일 한도 1 GB | ACA 로그 | 11/27 | ✅ |
-| 3 | `id-meoningreosin-api` | 사용자 할당 관리 ID | West US 2 | - | ACA의 접근 권한(신분증) | | ✅ |
-| 4 | `acrmeoningreosin` | Container Registry | West US 2 | Basic | Docker 이미지 보관 | | ✅ |
+| 3 | `id-meoningreosin-api` | 사용자 할당 관리 ID | West US 2 | - | ACA가 ACR·Storage에 접근할 때 쓰는 신분증 | 11/27 | ✅ |
+| 3-1 | `id-meoningreosin-deploy` | 사용자 할당 관리 ID | West US 2 | - | GitHub Actions 자동 배포용 신분증 | 11/29 | ✅ |
+| 4 | `acrmeoningreosin` | Container Registry | West US 2 | Basic, 권한 모드 Legacy | Docker 이미지 보관 | 11/27 | ✅ |
 | 5 | `cae-meoningreosin-dev` | Container Apps 환경 | West US 2 | Consumption | 앱 실행 공간 | | ✅ |
-| 6 | `ca-meoningreosin-api` | Container App | West US 2 | 0.5 vCPU / 1 GiB, 0~2대 | 백엔드 서버 | | ✅ |
-| 7 | `psql-meoningreosin-dev` | PostgreSQL Flexible Server | West US 2 | B1ms, 32 GiB, PG16 | 데이터베이스 | | ✅ |
+| 6 | `ca-meoningreosin-api` | Container App | West US 2 | 0~2대 (배포 시 0.5 vCPU / 1 GiB) | 백엔드 서버 | | 🔄 샘플 이미지 |
+| 7 | `psql-meoningreosin-dev` | PostgreSQL Flexible Server | West US 2 | B1ms, 32 GiB, PG16 | 데이터베이스 | | 🔄 DB 생성 전 |
 | 8 | `stmeoningreosindev` | Storage 계정 | West US 2 | StorageV2, LRS, Hot | 원본·사진 파일 | | ✅ |
-| 9 | `aoai-meoningreosin` | Azure OpenAI | West US 2 | S0 | 챗봇, 추천 문구, 임베딩 | | ✅ |
+| 9 | `aoai-meoningreosin` | Azure OpenAI | West US 2 | S0 | 챗봇, 추천 문구, 임베딩 | | 🔄 모델 배포 전 |
 
 상태: ✅ 완료 · 🔄 진행 중 · ⬜ 예정 · 🗑️ 삭제
 
@@ -86,14 +81,14 @@
 
 ## 리소스 내부 구성
 
-| 상위 리소스 | 항목 | 이름 | 비고 |
-|---|---|---|---|
+| 상위 리소스 | 항목 | 이름 | 비고 | 상태 |
+|---|---|---|---|---|
 | PostgreSQL | 데이터베이스 | `meoningreosin` | |
 | PostgreSQL | 계정 | `meoningreosin_app` | 앱 전용 |
 | PostgreSQL | 계정 | (읽기 전용 계정) | 팀원 조회용 |
 | PostgreSQL | 확장 | `vector` | pgvector |
-| Storage | 컨테이너 | `raw` | 받은 원본 그대로 | ✅
-| Storage | 컨테이너 | `curated` | 장소별 정답 사진 (`place_id` 폴더) | ✅
+| Storage | 컨테이너 | `raw` | 받은 원본 그대로 | ✅ |
+| Storage | 컨테이너 | `curated` | 장소별 정답 사진 (`place_id` 폴더) | ✅ |
 | Azure OpenAI | 모델 배포 | `emb-small` | text-embedding-3-small |
 | Azure OpenAI | 모델 배포 | `chat-mini` | GPT mini |
 
@@ -101,9 +96,9 @@
 
 ## 권한 (역할 할당)
 
-| 대상 리소스 | 역할 | 받는 쪽 | 이유 |
-|---|---|---|---|
-| `acrmeoningreosin` | AcrPull | `id-meoningreosin-api` | ACA가 이미지를 가져옴 | 관리자가 할당(11/27) ✅
+| 대상 리소스 | 역할 | 받는 쪽 | 이유 | 상태 |
+|---|---|---|---|---|
+| `acrmeoningreosin` | AcrPull | `id-meoningreosin-api` | ACA가 이미지를 가져옴 | 관리자가 할당(11/27) | ✅ |
 | `acrmeoningreosin` | AcrPush | `gh-meoningreosin-deploy` | GitHub Actions가 이미지를 올림 |
 | 리소스 그룹 | Contributor | `gh-meoningreosin-deploy` | GitHub Actions가 ACA를 업데이트 |
 | `stmeoningreosindev` | Storage Blob Data Contributor | AI 담당 | curated 사진 업로드 |
@@ -115,37 +110,43 @@
 
 ### 시크릿 (이름만 기록, 값은 ACA에만 저장)
 
-| 시크릿 이름 | 내용 |
-|---|---|
-| `DATABASE_URL` | DB 연결 정보 (앱 계정) |
-| `AZURE_VISION_KEY` | Vision 키 |
-| `AZURE_OPENAI_KEY` | OpenAI 키 |
-| `TMAP_KEY` | TMAP API 키 |
-| `SEOUL_API_KEY` | 서울 열린데이터 키 |
-| `JWT_SECRET` | 로그인 토큰 서명 키 |
+| ACA 비밀 이름 | 환경변수 이름 | 내용 | 상태 |
+|---|---|---|---|
+| `database-url` | `DATABASE_URL` | DB 연결 정보 (앱 계정) | ⬜ |
+| `vision-key` | `AZURE_VISION_KEY` | Vision 키 | ⬜ |
+| `openai-key` | `AZURE_OPENAI_KEY` | OpenAI 키 | ⬜ |
+| `jwt-secret` | `JWT_SECRET` | 로그인 토큰 서명 키 | ⬜ |
+| `google-client-id` / `google-client-secret` | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | 구글 로그인 | ⬜ |
+| `tmap-key` | `TMAP_KEY` | TMAP API 키 (사용 시) | ⬜ |
+| `seoul-api-key` | `SEOUL_API_KEY` | 서울 열린데이터 키 (사용 시) | ⬜ |
+
+> 비밀은 포털 `ca-meoningreosin-api` → 설정 → 비밀에서 등록하고, 환경변수에서 `secretref:<비밀 이름>`으로 연결합니다.
+> 환경변수 이름은 백엔드 코드와 맞춥니다.
 
 ### 환경변수
 
 | 이름 | 값 (예시) |
 |---|---|
-| `AZURE_VISION_ENDPOINT` | `https://(Vision 이름).cognitiveservices.azure.com/` |
+| `AZURE_VISION_ENDPOINT` | `https://cv-5-project.cognitiveservices.azure.com/` |
 | `VISION_MODEL_VERSION` | `2023-04-15` |
 | `AZURE_OPENAI_ENDPOINT` | `https://aoai-storywalk.openai.azure.com/` |
 | `AZURE_OPENAI_CHAT_DEPLOYMENT` | `chat-mini` |
 | `AZURE_OPENAI_EMBED_DEPLOYMENT` | `emb-small` |
 | `RECOGNITION_THRESHOLD` | `0.75` |
 | `ALLOWED_ORIGINS` | (프론트 주소), `http://localhost:3000` |
+| `AZURE_VISION_ENDPOINT` | `https://cv-5-project.cognitiveservices.azure.com/` |
+| `AZURE_OPENAI_ENDPOINT` | `https://aoai-meoningreosin.openai.azure.com/` |
 
 ---
 
 ## 주소
 
-| 구분 | 주소 |
-|---|---|
-| 백엔드 (ACA) | `https://(ACA 주소)` |
-| 상태 확인 | `https://(ACA 주소)/health` |
-| 프론트 (Vercel) | `https://(Vercel 주소)` |
-| ACR 로그인 서버 | `acrmeoningreosin.azurecr.io` |
+| 구분 | 주소 | 상태 |
+|---|---|---|
+| 백엔드 (ACA) | https://ca-meoningreosin-api.bluestone-a0ea8c88.westus2.azurecontainerapps.io | 샘플 이미지 (백엔드 배포 전) |
+| 상태 확인 | 위 주소 + `/health` | 백엔드 배포 후 |
+| 프론트 (Vercel) | 예정 | |
+| ACR 로그인 서버 | `acrmeoningreosin.azurecr.io` | |
 
 ---
 
@@ -167,12 +168,42 @@
 - 시연 후: 데이터 백업 → 리소스 그룹 삭제
 
 ---
+## 운영 방법 (시작·종료)
+
+### 작업 시작
+~~~bash
+open -a Docker
+cd ~/Meoning-Reosin-infra
+source scripts/env.sh
+./scripts/start.sh
+~~~
+- `start.sh`: Azure 로그인 확인 → PostgreSQL 시작(꺼져 있을 때만) → 내 IP를 DB 방화벽에 추가
+- 새 터미널을 열면 변수가 사라지므로 `source scripts/env.sh`를 다시 실행
+
+### 작업 종료
+~~~bash
+cd ~/Meoning-Reosin-infra
+./scripts/stop.sh
+~~~
+- 작업이 끝나면 **반드시 PostgreSQL 중지** (중지해도 7일 뒤 자동 시작 → 주중 확인)
+- 방화벽 규칙 `infra-MMDD`가 날마다 쌓이므로 가끔 정리
+
+### 스크립트 (`scripts/`)
+| 파일 | 하는 일 |
+|---|---|
+| `env.sh` | 리소스 이름 변수 (`RG`, `PG`, `ACR`, `APP`, `ST`, `IMAGE`) |
+| `start.sh` | 작업 시작 |
+| `stop.sh` | 작업 종료 |
+
+스크립트에는 리소스 이름만 있고 비밀 값은 없습니다.
+
+---
 
 ## GitHub ↔ Azure 연결
 
 | 항목 | 값 |
 |---|---|
-| Entra 앱 | `gh-storywalk-deploy` |
+| Entra 앱 | 사용자 할당 관리 ID id-meoningreosin-deploy |
 | 방식 | OIDC (비밀번호 없이 로그인) |
 | 연결 대상 | `Meoning-Reosin/Meoning-Reosin-backend`, `main` 브랜치 |
 | GitHub Secrets | `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` |
@@ -194,4 +225,5 @@
 | 11/27 | Container Registry 생성 (`acrmeoningreosin`, Basic) | infra |
 | 11/27 | AcrPull 할당 요청 → 관리자가 내 계정(구독 범위)에 부여 → 관리 ID 대상으로 재요청 | infra |
 | 11/27 | AcrPull 역할 할당 완료 (`acrmeoningreosin` → 관리 ID `id-meoningreosin-api`, 관리자 할당) | infra |
-| 2026-11-28 | 이전에 삭제한 VM의 잔여 리소스 5개 삭제: NIC `vm1-meoningresion-data309`, 공용 IP `vm1-meoningresion-data-ip`, NSG `vm1-meoningresion-data-nsg`, VNet `vnet-westus3-1`, SSH 키 `vm1-meoningresion-data_key` | 포털에서 삭제 |
+| 11/28 | 이전에 삭제한 VM의 잔여 리소스 5개 삭제 (NIC `vm1-meoningresion-data309`, 공용 IP `vm1-meoningresion-data-ip`, NSG `vm1-meoningresion-data-nsg`, VNet `vnet-westus3-1`, SSH 키 `vm1-meoningresion-data_key`) | infra |
+| 11/29 | 운영 스크립트 추가 (`scripts/env.sh`, `start.sh`, `stop.sh`), README 이름·오타 정리 | infra |
