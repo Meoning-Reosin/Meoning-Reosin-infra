@@ -14,6 +14,6 @@ fi
 echo "PostgreSQL 상태: $(az postgres flexible-server show -g "$RG" -n "$PG" --query state -o tsv)"
 
 MYIP=$(curl -s https://api.ipify.org)
-az postgres flexible-server firewall-rule create -g "$RG" -n "$PG" \
-  --rule-name "infra-$(date +%m%d)" --start-ip-address "$MYIP" --end-ip-address "$MYIP" -o none
+az postgres flexible-server firewall-rule create -g "$RG" --server-name "$PG" \
+  --name "infra-$(date +%m%d)" --start-ip-address "$MYIP" --end-ip-address "$MYIP" -o none
 echo "방화벽에 내 IP 등록: $MYIP"

@@ -227,3 +227,4 @@ cd ~/Meoning-Reosin-infra
 | 11/27 | AcrPull 역할 할당 완료 (`acrmeoningreosin` → 관리 ID `id-meoningreosin-api`, 관리자 할당) | infra |
 | 11/28 | 이전에 삭제한 VM의 잔여 리소스 5개 삭제 (NIC `vm1-meoningresion-data309`, 공용 IP `vm1-meoningresion-data-ip`, NSG `vm1-meoningresion-data-nsg`, VNet `vnet-westus3-1`, SSH 키 `vm1-meoningresion-data_key`) | infra |
 | 11/29 | 운영 스크립트 추가 (`scripts/env.sh`, `start.sh`, `stop.sh`), README 이름·오타 정리 | infra |
+| 11/29 | PostgreSQL 방화벽 규칙 추가 (`infra-1129`, 인프라 담당 접속용), `start.sh` 방화벽 명령 인자 수정 | infra |
