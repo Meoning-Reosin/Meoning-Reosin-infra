@@ -112,8 +112,8 @@
 
 | ACA 비밀 이름 | 환경변수 이름 | 내용 | 상태 |
 |---|---|---|---|
-| `database-url` | `DATABASE_URL` | DB 연결 정보 (앱 계정) | ⬜ |
-| `vision-key` | `AZURE_VISION_KEY` | Vision 키 | ⬜ |
+| `database-url` | `DATABASE_URL` | DB 연결 정보 (앱 계정) | ✅ |
+| `vision-key` | `AZURE_VISION_KEY` | Vision 키 | ✅ |
 | `openai-key` | `AZURE_OPENAI_KEY` | OpenAI 키 | ⬜ |
 | `jwt-secret` | `JWT_SECRET` | 로그인 토큰 서명 키 | ⬜ |
 | `google-client-id` / `google-client-secret` | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | 구글 로그인 | ⬜ |
@@ -225,6 +225,26 @@ cd ~/Meoning-Reosin-infra
 | 11/27 | Container Registry 생성 (`acrmeoningreosin`, Basic) | infra |
 | 11/27 | AcrPull 할당 요청 → 관리자가 내 계정(구독 범위)에 부여 → 관리 ID 대상으로 재요청 | infra |
 | 11/27 | AcrPull 역할 할당 완료 (`acrmeoningreosin` → 관리 ID `id-meoningreosin-api`, 관리자 할당) | infra |
+| 11/27 | Container Apps 환경 생성 (`cae-meoningreosin-dev`, Consumption) | infra |
+| 11/27 | Container App 생성 (`ca-meoningreosin-api`, 샘플 이미지, 0~2대) | infra |
+| 11/27 | PostgreSQL Flexible Server 생성 (`psql-meoningreosin-dev`, B1ms, 32 GiB, PG16) | infra |
+| 11/27 | Storage 계정 생성 (`stmeoningreosindev`, StorageV2, LRS, Hot), 컨테이너 `raw`·`curated` | infra |
+| 11/27 | Azure OpenAI 생성 (`aoai-meoningreosin`, S0, 모델 배포 보류) | infra |
+| 11/27 | 배포용 사용자 할당 관리 ID 생성 (`id-meoningreosin-deploy`) | infra |
 | 11/28 | 이전에 삭제한 VM의 잔여 리소스 5개 삭제 (NIC `vm1-meoningresion-data309`, 공용 IP `vm1-meoningresion-data-ip`, NSG `vm1-meoningresion-data-nsg`, VNet `vnet-westus3-1`, SSH 키 `vm1-meoningresion-data_key`) | infra |
 | 11/29 | 운영 스크립트 추가 (`scripts/env.sh`, `start.sh`, `stop.sh`), README 이름·오타 정리 | infra |
-| 11/29 | PostgreSQL 방화벽 규칙 추가 (`infra-1129`, 인프라 담당 접속용), `start.sh` 방화벽 명령 인자 수정 | infra |
+| 11/29 | `start.sh` 방화벽 명령 인자 수정 (Azure CLI 2.93: `--server-name`, `--name`) | infra |
+| 11/29 | 디스코드 GitHub 알림 채널 연결 (레포별) | infra |
+| 11/30 | PostgreSQL 방화벽 (`AllowAzureServices`, 인프라 작업 IP), `azure.extensions=VECTOR` | infra |
+| 11/30 | PostgreSQL DB `meoningreosin` 생성, pgvector 확장, 계정 `meoningreosin_app`(앱)·`meoningreosin_ro`(조회) | infra |
+| 11/30 | ACA 비밀 `database-url` 등록 (값은 ACA에만) | infra |
+| 11/30 | 역할 할당 요청 3건 (배포 ID: AcrPush·Contributor / 인프라·AI: Storage Blob Data Contributor / 앱 ID: Storage Blob Data Reader), 인프라 계정 할당 확인 | infra |
+| 11/30 | ACR 이미지 저장소 `meoningreosin-api` 생성. `v0`(arm64)로 ActivationFailed → ACR Tasks(`az acr build --platform linux/amd64`)로 `v1` 빌드 | infra |
+| 11/30 | ACA 첫 배포: 관리 ID 연결, 레지스트리 인증(관리 ID), 0.5 vCPU/1 GiB, `DATABASE_URL` 비밀 참조, 프로브 HTTP `/health`:8000, 이미지 `meoningreosin-api:v1` | infra |
+| 11/30 | ACA 수신 대상 포트 80 → 8000 수정, `/health` 200·`/docs` 확인 | infra |
+| 11/30 | infra `.gitattributes` 추가, `env.sh` 이미지 이름 `meoningreosin-api`로 변경 | infra |
+| 11/30 | `start.sh` 방화벽 명령 인자 수정 (Azure CLI 2.93: `--server-name`, `--name`) | infra |
+| 11/30 | ACA 비밀 `vision-key` 등록 (값은 ACA에만) | infra |
+| 11/30 | ACA 프로브: liveness·readiness HTTP `/health`:8000, startup 프로브 끔 | infra |
+| 11/30 | backend 배포 설정 PR 병합 (Dockerfile, `.dockerignore`, `.gitattributes`, `.editorconfig`, `deploy.sh`, CI) — 백엔드 리뷰 후 Squash merge | infra |
+| 11/30 | ACR 이미지 이름 변경 `storywalk-api` → `meoningreosin-api` | infra |
