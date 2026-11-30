@@ -248,3 +248,13 @@ cd ~/Meoning-Reosin-infra
 | 11/30 | ACA 프로브: liveness·readiness HTTP `/health`:8000, startup 프로브 끔 | infra |
 | 11/30 | backend 배포 설정 PR 병합 (Dockerfile, `.dockerignore`, `.gitattributes`, `.editorconfig`, `deploy.sh`, CI) — 백엔드 리뷰 후 Squash merge | infra |
 | 11/30 | ACR 이미지 이름 변경 `storywalk-api` → `meoningreosin-api` | infra |
+| 11/30 | ACA 비밀 `jwt-secret` 등록 (값은 ACA에만) | infra |
+| 11/30 | ACA 환경변수 등록 (Vision 엔드포인트·키·모델 버전, `RECOGNITION_ENGINE=stub`, `JWT_SECRET`, `COOKIE_SECURE=true`, `MAIL_MODE=console`, `CORS_ORIGINS`), Vision 키 동작 확인 | infra |
+| 11/30 | backend main 기준 재배포 `meoningreosin-api:v2`, `/health`·`/api/v1/places` 200 확인 | infra |
+| 11/30 | GitHub Actions 배포 워크플로 추가, OIDC 페더레이션·Secrets 설정, 배포 ID 권한 승인 후 시험 성공 | infra |
+| 11/30 | backend `main` 병합 시 자동 배포 전환 | infra |
+| 11/30 | backend 로컬 개발 DB `docker-compose.yml` 추가 (PostgreSQL 16 + pgvector) | infra |
+| 11/30 | 레포 4개 병합 방식 Squash만 허용, 병합 후 브랜치 자동 삭제, `main-protect` 규칙 (PR 필수, 삭제·강제 push 금지) | infra |
+| 11/30 | Projects 보드 연결 확인, backend 웹후크에 Workflow runs 알림 추가 | infra |
+| 11/30 | `.github` README에 공용 정보, 맥·윈도우 환경, 자동 배포 안내 추가 | infra |
+| 11/30 | 작업 종료 후 PostgreSQL 정지 | infra |
