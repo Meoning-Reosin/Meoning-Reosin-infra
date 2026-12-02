@@ -268,3 +268,8 @@ cd ~/Meoning-Reosin-infra
 | 12/2 | backend 병합 후 자동 배포 확인 (`/health` 200) | infra |
 | 12/2 | places의 odii_story_ko/en 길이 확대 (0003) | infra |
 | 12/2 | 기준 데이터 시드 (categories 9, places 10, place_categories 26, place_scripts 20, courses 2, course_items 10, course_categories 7) | infra |
+| 12/2 | 임시 기준 데이터(places.json 10곳) 삭제 후 팀 양식의 실제 기준 데이터 시드 (장소 34곳, 해설 68건 등) | infra |
+| 12/2 | Blob `curated`에 사진 2105장(학습용 2071, 썸네일 34)과 음성 68개 업로드 | ai, infra |
+| 12/2 | `place_images` 2105건 등록 (is_reference TRUE 2071 / FALSE 34) | infra |
+| 12/2 | `place_scripts` 음성 경로와 재생 시간 68건 반영 | infra |
+| 12/2 | 작업 종료 후 PostgreSQL 정지 | infra |
