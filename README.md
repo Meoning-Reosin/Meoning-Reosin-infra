@@ -266,3 +266,5 @@ cd ~/Meoning-Reosin-infra
 | 12/2 | 관리자 계정으로 `meoningreosin`에 `vector` 확장 설치 (Azure에서는 앱 계정이 `CREATE EXTENSION`을 실행할 수 없음) | infra |
 | 12/2 | Alembic으로 테이블 29개 생성 (0001 장소·AI 12개, 0002 앱 17개), `axes` 3줄 입력 | infra |
 | 12/2 | backend 병합 후 자동 배포 확인 (`/health` 200) | infra |
+| 12/2 | places의 odii_story_ko/en 길이 확대 (0003) | infra |
+| 12/2 | 기준 데이터 시드 (categories 9, places 10, place_categories 26, place_scripts 20, courses 2, course_items 10, course_categories 7) | infra |
