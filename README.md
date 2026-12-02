@@ -252,6 +252,14 @@ cd ~/Meoning-Reosin-infra
 | 11/30 | ACA 환경변수 등록 (Vision 엔드포인트·키·모델 버전, `RECOGNITION_ENGINE=stub`, `JWT_SECRET`, `COOKIE_SECURE=true`, `MAIL_MODE=console`, `CORS_ORIGINS`), Vision 키 동작 확인 | infra |
 | 11/30 | backend main 기준 재배포 `meoningreosin-api:v2`, `/health`·`/api/v1/places` 200 확인 | infra |
 | 11/30 | GitHub Actions 배포 워크플로 추가, OIDC 페더레이션·Secrets 설정, 배포 ID 권한 승인 후 시험 성공 | infra |
+| 12/1 | Azure OpenAI 모델 배포 (`chat-mini`: gpt-4.1-mini, `emb-small`: text-embedding-3-small, Global Standard) | infra |
+| 12/1 | PostgreSQL 시작, 방화벽에 인프라 작업 IP 등록 | infra |
+| 12/1 | `meoningreosin_app`에 `public` 스키마 사용·생성 권한, `meoningreosin_ro`에 앞으로 생기는 테이블 조회 권한 부여 | infra |
+| 12/1 | 작업 종료 후 PostgreSQL 정지 | infra |
+| 12/2 | PostgreSQL 시작, 방화벽에 인프라 작업 IP 등록 | infra |
+| 12/2 | 관리자 계정으로 `meoningreosin`에 `vector` 확장 설치 (Azure에서는 앱 계정이 `CREATE EXTENSION`을 실행할 수 없음) | infra |
+| 12/2 | Alembic으로 테이블 29개 생성 (0001 장소·AI 12개, 0002 앱 17개), `axes` 3줄 입력 | infra |
+| 12/2 | backend 병합 후 자동 배포 확인 (`/health` 200) | infra |
 | 11/30 | backend `main` 병합 시 자동 배포 전환 | infra |
 | 11/30 | backend 로컬 개발 DB `docker-compose.yml` 추가 (PostgreSQL 16 + pgvector) | infra |
 | 11/30 | 레포 4개 병합 방식 Squash만 허용, 병합 후 브랜치 자동 삭제, `main-protect` 규칙 (PR 필수, 삭제·강제 push 금지) | infra |
