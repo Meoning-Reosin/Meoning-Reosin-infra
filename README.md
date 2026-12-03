@@ -281,3 +281,5 @@ cd ~/Meoning-Reosin-infra
 | 12/3 | 25~34번 장소 사진 업로드 및 등록 (`place_images` 총 2874건, 참조 2670건), `sort_order` 정리 | ai, infra |
 | 12/3 | Azure AI Vision 무료 호출 한도 초과 → `cv-5-project` 요금 등급 F0 → S1 | infra |
 | 12/3 | 추가 사진의 벡터 생성 완료 (참조 사진 전체) | ai, infra |
+| 12/3 | 잘못 생성한 빈 리소스 그룹 `log-meoningreosin` 삭제 (Log Analytics 작업 영역은 `rg-meoningreosin-dev`에 그대로) | infra |
+| 12/3 | ACA 앱 `ca-meoningreosin-moderation` 생성 (내부 전용, 0.75 vCPU/1.5 GiB, 0~1대, 샘플 이미지) | infra |
