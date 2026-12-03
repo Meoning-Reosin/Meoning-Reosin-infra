@@ -273,3 +273,11 @@ cd ~/Meoning-Reosin-infra
 | 12/2 | `place_images` 2105건 등록 (is_reference TRUE 2071 / FALSE 34) | infra |
 | 12/2 | `place_scripts` 음성 경로와 재생 시간 68건 반영 | infra |
 | 12/2 | 작업 종료 후 PostgreSQL 정지 | infra |
+| 12/3 | PostgreSQL 시작 | infra |
+| 12/3 | 사진 벡터, 추천 태그 75건, 설명 문단(장소 34곳) 적재 | ai, infra |
+| 12/3 | ACA 비밀 `openai-key` 등록, Azure OpenAI 환경변수와 `EMBED_MODEL_VERSION` 설정, `RECOGNITION_ENGINE`·`RECOMMEND_SCORER`를 `auto`로 변경 | infra |
+| 12/3 | ACA 환경변수 `AZURE_STORAGE_ACCOUNT_URL`·`AZURE_STORAGE_CONTAINER`·`AZURE_CLIENT_ID` 추가, backend 배포 후 사진·음성 열림 확인 | infra |
+| 12/3 | ACA 비밀 `oauth-token-key` 등록, `STORAGE=db` 전환, 재시작 후 데이터 유지 확인 | infra |
+| 12/3 | 25~34번 장소 사진 업로드 및 등록 (`place_images` 총 2874건, 참조 2670건), `sort_order` 정리 | ai, infra |
+| 12/3 | Azure AI Vision 무료 호출 한도 초과 → `cv-5-project` 요금 등급 F0 → S1 | infra |
+| 12/3 | 추가 사진의 벡터 생성 완료 (참조 사진 전체) | ai, infra |
