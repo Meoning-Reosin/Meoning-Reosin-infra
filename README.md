@@ -283,3 +283,7 @@ cd ~/Meoning-Reosin-infra
 | 12/3 | 추가 사진의 벡터 생성 완료 (참조 사진 전체) | ai, infra |
 | 12/3 | 잘못 생성한 빈 리소스 그룹 `log-meoningreosin` 삭제 (Log Analytics 작업 영역은 `rg-meoningreosin-dev`에 그대로) | infra |
 | 12/3 | ACA 앱 `ca-meoningreosin-moderation` 생성 (내부 전용, 0.75 vCPU/1.5 GiB, 0~1대, 샘플 이미지) | infra |
+| 12/4 | PostgreSQL 시작, 새 장소 데이터(v6) 비교 확인 (DB 데이터 변경 없음) | infra |
+| 12/4 | 닉네임 판정 앱(ca-meoningreosin-moderation) v2 배포: 이미지 storywalk-moderation:v2, 대상 포트 80→8100, HTTP /health 프로브 설정, 0.75 vCPU/1.5 GiB, 복제본 0~1(시연 때 최소 1). 백엔드 앱에 MODERATION_URL 추가 | infra | 
+| 12/4 | Storage `stmeoningreosindev`에 비공개 컨테이너 `profiles` 추가 | infra | 
+| 12/4 | `id-meoningreosin-api`에 Storage Blob Data Contributor 할당 (관리자, 구독 범위) | infra | 
