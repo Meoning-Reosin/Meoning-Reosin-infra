@@ -287,3 +287,5 @@ cd ~/Meoning-Reosin-infra
 | 12/4 | 닉네임 판정 앱(ca-meoningreosin-moderation) v2 배포: 이미지 storywalk-moderation:v2, 대상 포트 80→8100, HTTP /health 프로브 설정, 0.75 vCPU/1.5 GiB, 복제본 0~1(시연 때 최소 1). 백엔드 앱에 MODERATION_URL 추가 | infra | 
 | 12/4 | Storage `stmeoningreosindev`에 비공개 컨테이너 `profiles` 추가 | infra | 
 | 12/4 | `id-meoningreosin-api`에 Storage Blob Data Contributor 할당 (관리자, 구독 범위) | infra | 
+| 12/5 | 배포 DB 마이그레이션 0004~0006 적용 확인 | infra |
+| 12/5 | ca-meoningreosin-api에 환경변수 AZURE_PROFILE_CONTAINER 추가, 예전 프로필 사진 주소 정리 | infra |
