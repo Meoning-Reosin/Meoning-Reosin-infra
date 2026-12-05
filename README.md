@@ -289,3 +289,5 @@ cd ~/Meoning-Reosin-infra
 | 12/4 | `id-meoningreosin-api`에 Storage Blob Data Contributor 할당 (관리자, 구독 범위) | infra | 
 | 12/5 | 배포 DB 마이그레이션 0004~0006 적용 확인 | infra |
 | 12/5 | ca-meoningreosin-api에 환경변수 AZURE_PROFILE_CONTAINER 추가, 예전 프로필 사진 주소 정리 | infra |
+| 12/5 | `ca-meoningreosin-moderation` 환경변수 `MODEL_FIELDS=nickname,chat` 추가 (챗봇 질문도 모델 검사) | infra |
+| 12/5 | 판정 앱 이미지 `storywalk-moderation:v2` → `v2.1` 교체 (로그 설정 추가, 모델·기준값 동일) | infra |
