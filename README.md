@@ -291,3 +291,13 @@ cd ~/Meoning-Reosin-infra
 | 12/5 | ca-meoningreosin-api에 환경변수 AZURE_PROFILE_CONTAINER 추가, 예전 프로필 사진 주소 정리 | infra |
 | 12/5 | `ca-meoningreosin-moderation` 환경변수 `MODEL_FIELDS=nickname,chat` 추가 (챗봇 질문도 모델 검사) | infra |
 | 12/5 | 판정 앱 이미지 `storywalk-moderation:v2` → `v2.1` 교체 (로그 설정 추가, 모델·기준값 동일) | infra |
+| 12/6 | backend 시연용 데모 데이터 시드 스크립트 추가 (`scripts/seed_demo_data.py`, 백엔드 리뷰 후 Squash merge) | infra |
+| 12/6 | 시연용 데모 회원 30명과 활동 데이터 적재 (장소 찜 163건, 공개 코스 51개, 코스 찜 70건, 코스 담기 102건). 데모 회원은 `terms_version='demo'`로 구분, 정리는 해당 회원 삭제로 처리 | infra |
+| 12/6 | 데모 닉네임·코스 제목을 자연스러운 이름으로 변경(스크립트 수정 PR 병합) 후 배포 DB에 재적용 | infra |
+| 12/6 | Storage `curated`: 옛 번호 사진 정리(불필요 파일 삭제), 새 번호 기준 대표 사진(`{place_id}/000.jpg`)과 음성(`audio/ko`·`audio/en`, 1~396번) 재업로드 | infra |
+| 12/6 | 새 장소 데이터(v7 확장본) DB 적재: places 396, place_categories 788, place_scripts 792, place_operating_info 792, courses 47, course_items 359, course_categories 85, place_images 5537 | infra |
+| 12/6 | 영어 운영 정보 5건 추가, 카테고리 그룹 값을 `history`로 정리 | infra |
+| 12/6 | 설명 문단 2236건과 추천 태그 759건(392곳) 적재, 혼잡 구역 365곳 채움 | ai, infra |
+| 12/6 | `ca-meoningreosin-api` 복제본 최소 1대로 변경 (콜드 스타트 방지), 서버 재시작 | infra |
+| 12/7 | 60~396번 대표 사진의 `is_reference`를 FALSE로 수정 (참조 사진 벡터는 1~59번만 유지) | infra |
+| 12/7 | 도선사(80~87번) 좌표 수정, 서버 재시작, backend 속도 개선 배포 확인 (장소 목록 약 3.1초 → 0.45초) | infra |
