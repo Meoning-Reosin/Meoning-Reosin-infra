@@ -16,7 +16,7 @@
 [프론트엔드] Next.js ── Vercel
       │  API 호출
       ▼
-[백엔드] FastAPI ── ACA (ca-storywalk-api)
+[백엔드] FastAPI ── ACA (ca-meoningreosin-api)
       ├─ PostgreSQL + pgvector : 장소, 해설, 벡터, 회원, 일정
       ├─ Blob Storage          : 원본 데이터(raw), 정답 사진(curated)
       ├─ Azure AI Vision       : 사진 → 벡터
@@ -64,10 +64,10 @@
 | 3-1 | `id-meoningreosin-deploy` | 사용자 할당 관리 ID | West US 2 | - | GitHub Actions 자동 배포용 신분증 | 11/29 | ✅ |
 | 4 | `acrmeoningreosin` | Container Registry | West US 2 | Basic, 권한 모드 Legacy | Docker 이미지 보관 | 11/27 | ✅ |
 | 5 | `cae-meoningreosin-dev` | Container Apps 환경 | West US 2 | Consumption | 앱 실행 공간 | | ✅ |
-| 6 | `ca-meoningreosin-api` | Container App | West US 2 | 0~2대 (배포 시 0.5 vCPU / 1 GiB) | 백엔드 서버 | | 🔄 샘플 이미지 |
-| 7 | `psql-meoningreosin-dev` | PostgreSQL Flexible Server | West US 2 | B1ms, 32 GiB, PG16 | 데이터베이스 | | 🔄 DB 생성 전 |
+| 6 | `ca-meoningreosin-api` | Container App | West US 2 | 0~2대 (배포 시 0.5 vCPU / 1 GiB) | 백엔드 서버 | | ✅ 샘플 이미지 |
+| 7 | `psql-meoningreosin-dev` | PostgreSQL Flexible Server | West US 2 | B1ms, 32 GiB, PG16 | 데이터베이스 | | ✅ DB 생성 전 |
 | 8 | `stmeoningreosindev` | Storage 계정 | West US 2 | StorageV2, LRS, Hot | 원본·사진 파일 | | ✅ |
-| 9 | `aoai-meoningreosin` | Azure OpenAI | West US 2 | S0 | 챗봇, 추천 문구, 임베딩 | | 🔄 모델 배포 전 |
+| 9 | `aoai-meoningreosin` | Azure OpenAI | West US 2 | S0 | 챗봇, 추천 문구, 임베딩 | | ✅ 모델 배포 전 |
 
 상태: ✅ 완료 · 🔄 진행 중 · ⬜ 예정 · 🗑️ 삭제
 
@@ -83,14 +83,14 @@
 
 | 상위 리소스 | 항목 | 이름 | 비고 | 상태 |
 |---|---|---|---|---|
-| PostgreSQL | 데이터베이스 | `meoningreosin` | |
+| PostgreSQL | 데이터베이스 | `meoningreosin` | | ✅ |
 | PostgreSQL | 계정 | `meoningreosin_app` | 앱 전용 |
 | PostgreSQL | 계정 | (읽기 전용 계정) | 팀원 조회용 |
-| PostgreSQL | 확장 | `vector` | pgvector |
+| PostgreSQL | 확장 | `vector` | pgvector | ✅ |
 | Storage | 컨테이너 | `raw` | 받은 원본 그대로 | ✅ |
 | Storage | 컨테이너 | `curated` | 장소별 정답 사진 (`place_id` 폴더) | ✅ |
-| Azure OpenAI | 모델 배포 | `emb-small` | text-embedding-3-small |
-| Azure OpenAI | 모델 배포 | `chat-mini` | GPT mini |
+| Azure OpenAI | 모델 배포 | `emb-small` | text-embedding-3-small | ✅ |
+| Azure OpenAI | 모델 배포 | `chat-mini` | GPT mini | ✅ |
 
 ---
 
@@ -99,7 +99,7 @@
 | 대상 리소스 | 역할 | 받는 쪽 | 이유 | 상태 |
 |---|---|---|---|---|
 | `acrmeoningreosin` | AcrPull | `id-meoningreosin-api` | ACA가 이미지를 가져옴 | 관리자가 할당(11/27) | ✅ |
-| `acrmeoningreosin` | AcrPush | `gh-meoningreosin-deploy` | GitHub Actions가 이미지를 올림 |
+| `acrmeoningreosin` | AcrPush | `gh-meoningreosin-deploy` | GitHub Actions가 이미지를 올림 | 
 | 리소스 그룹 | Contributor | `gh-meoningreosin-deploy` | GitHub Actions가 ACA를 업데이트 |
 | `stmeoningreosindev` | Storage Blob Data Contributor | AI 담당 | curated 사진 업로드 |
 | `stmeoningreosindev` | Storage Blob Data Reader | 적재 스크립트 실행자 | 사진 읽기 |
@@ -129,7 +129,7 @@
 |---|---|
 | `AZURE_VISION_ENDPOINT` | `https://cv-5-project.cognitiveservices.azure.com/` |
 | `VISION_MODEL_VERSION` | `2023-04-15` |
-| `AZURE_OPENAI_ENDPOINT` | `https://aoai-storywalk.openai.azure.com/` |
+| `AZURE_OPENAI_ENDPOINT` | `https://aoai-meoningreosin.openai.azure.com/` |
 | `AZURE_OPENAI_CHAT_DEPLOYMENT` | `chat-mini` |
 | `AZURE_OPENAI_EMBED_DEPLOYMENT` | `emb-small` |
 | `RECOGNITION_THRESHOLD` | `0.75` |
